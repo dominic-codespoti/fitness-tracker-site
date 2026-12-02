@@ -54,11 +54,51 @@ const pageSchema = {
         <br></br>
 
       Link to the privacy policy of third-party service providers used by the app
-    
+
       <a class="link" href="https://www.google.com/policies/privacy/">Google Play Services</a>
-  
+
       <a class="link" href="https://expo.io/privacy">Expo</a>
-      
+
+      <a class="link" href="https://posthog.com/privacy">PostHog</a> (product-usage analytics, only when you turn on “Share app usage”)
+
+      <br></br>
+
+      <h2 class="text-2xl font-bold mt-2 mb-2">
+        Optional App-Usage Analytics
+      </h2>
+
+        By default the Workout Quest app sends no product-usage analytics. If you turn on <strong>“Share app
+        usage”</strong> — offered in onboarding’s optional connections step and under Settings — the app records
+        a small set of product events to help us find confusing steps, such as where saving a workout gets stuck.
+        Turning it on is optional, and the app works the same either way. Actions from before you opt in are never
+        backfilled.
+
+        When enabled, the app sends short progress markers to our product-analytics provider,
+        <a class="link" href="https://posthog.com/privacy">PostHog</a>,
+        using the project host and publishable ingest key configured for that release: reaching the first-quest
+        choice, opening an exercise from the Library versus adding one to a workout draft, starting a logged
+        workout, logging the first set or cardio bout in a draft, opening the finish review (recording only
+        whether the workout name or the logged work was missing), and saving a completed workout (recording only
+        whether it was saved from the workout builder or the schedule shortcut). Each marker carries an event time
+        and a random analytics identifier scoped to this installation and signed-in account — not your name, email
+        address, account ID, advertising ID or purchase records — so this data is pseudonymous, not anonymous. We do
+        not send exercise names, weights, reps, durations, notes, workout contents, navigation details or error text
+        to product analytics. Like any direct network recipient, PostHog sees the network (IP) address each delivery
+        comes from; we switch off location enrichment and never put network addresses into the event contents
+        themselves.
+
+        Turning <strong>“Share app usage”</strong> off stops collection immediately and discards any usage events
+        still waiting on your device unsent. Signing out or an expired session drops the active on-device identity
+        and discards anything still unsent, so no one else using the device can be linked to your events; deleting
+        your account removes its stored analytics record entirely. Events already sent to PostHog are not removed by
+        the toggle. Because your usage events carry no name or email address, we cannot find them from your email
+        alone: to request deletion, first select and copy the deletion reference shown next to the
+        <strong>“Share app usage”</strong> setting while you are still opted in — it is no longer available once you
+        opt out, sign out or delete your account — then email it to us at support@workoutquestapp.com, and we will
+        delete the matching usage events from the analytics project and confirm once done. Usage-event retention
+        follows the retention setting configured in the analytics project, which we verify before each release that
+        enables collection.
+
       <br></br>
 
       <h2 class="text-2xl font-bold mt-2 mb-2">
