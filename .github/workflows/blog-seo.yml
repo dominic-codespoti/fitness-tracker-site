@@ -7,6 +7,7 @@ on:
       - 'src/content/post/**'
       - 'src/**'
       - 'public/**'
+      - 'scripts/**'
       - 'package.json'
       - 'yarn.lock'
       - 'astro.config.mjs'
