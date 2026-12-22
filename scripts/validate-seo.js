@@ -44,6 +44,11 @@ function extractMeta(content, attr, value) {
   return m ? m[1] : null;
 }
 
+// Search engines show `&#39;` as one character, so count each HTML entity once.
+function visibleLength(html) {
+  return html.replace(/&(?:#\d+|#x[\da-f]+|[a-z][\da-z]*);/gi, '_').length;
+}
+
 function extractCanonicals(content) {
   const re = /<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/gi;
   const matches = [];
@@ -129,12 +134,14 @@ function normalizeRelativePath(file) {
         console.error(`Missing JSON-LD on indexable page: ${file}`);
         hadError = true;
       }
-      if (titleTag.length > 60) {
-        console.error(`Title too long (${titleTag.length} chars) on indexable page: ${file}`);
+      const titleLength = visibleLength(titleTag);
+      const descriptionLength = visibleLength(metaDescription);
+      if (titleLength > 60) {
+        console.error(`Title too long (${titleLength} chars) on indexable page: ${file}`);
         hadError = true;
       }
-      if (metaDescription && (metaDescription.length < 70 || metaDescription.length > 160)) {
-        console.error(`Description length ${metaDescription.length} (want 70-160) on indexable page: ${file}`);
+      if (metaDescription && (descriptionLength < 70 || descriptionLength > 160)) {
+        console.error(`Description length ${descriptionLength} (want 70-160) on indexable page: ${file}`);
         hadError = true;
       }
     }
